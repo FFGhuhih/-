@@ -50,3 +50,27 @@ html:not(.dark) .lobby-page .site-footer{border-color:#3d577024;color:#7789a0}
 /* Give each title illustration enough room in the library tiles. */
 @media(min-width:681px){.game-tile{padding-right:112px}.tile-art{right:10px;top:46px;width:94px;height:62px;object-fit:cover;object-position:center;border-radius:10px}.game-tile h3{max-width:100%;min-height:40px;display:flex;align-items:flex-end}}
 @media(max-width:680px){.tile-art{object-position:center}.game-page .game-cover-card .game-art{object-position:center}}
+
+/* Gallery cards: show the game-specific artwork at a useful size, with clear details and one strong action. */
+#game-catalog{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.game-tile{min-height:0;padding:0;border-radius:19px}
+.game-tile .tile-top{position:absolute;z-index:3;top:13px;left:13px;right:13px;display:flex;align-items:center;gap:8px;pointer-events:none}
+.game-tile .tile-mark{width:30px;height:30px;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--tile-accent) 55%,transparent);border-radius:9px;color:#101a27;background:var(--tile-accent);font-weight:900;box-shadow:0 5px 16px #0004}
+.game-tile .tile-category{padding:7px 10px;border:1px solid #ffffff30;border-radius:999px;color:#f5f7fc;background:#101723d9;font-size:9px;font-weight:750;backdrop-filter:blur(10px)}
+.game-tile .tile-art{position:static!important;right:auto;top:auto;z-index:1!important;display:block;flex:none;width:100%;height:auto;aspect-ratio:48/31;object-fit:contain;object-position:center;margin:0;border:0;border-bottom:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:none;background:linear-gradient(145deg,#172234,#101722);transition:transform .22s}
+.game-tile:hover .tile-art{transform:scale(1.025);box-shadow:none}
+.game-tile h3{min-height:46px;display:flex;align-items:center;margin:15px 17px 4px;font-size:15px;line-height:1.45;letter-spacing:-.015em}
+.tile-description{min-height:42px;margin:0 17px 12px;color:var(--muted);font-size:11px;line-height:1.7}
+.game-tile .tile-bottom{margin:auto 14px 14px;padding:11px 13px;border:1px solid var(--line);border-radius:11px;color:#f8f8fc;background:#202238;transition:transform .18s,background .18s}
+.game-tile:hover .tile-bottom{transform:translateY(-1px);background:#2b2947}
+.game-tile .tile-open{display:flex;width:100%;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;letter-spacing:.01em}
+.game-tile .tile-open span{font-size:18px;line-height:1}
+#game-catalog{align-items:stretch}
+.game-cover-card .game-art{display:block;width:100%;height:auto;aspect-ratio:48/31;object-fit:contain;object-position:center;border-radius:15px;background:linear-gradient(145deg,#172234,#101722)}
+@media(max-width:1050px){#game-catalog{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+@media(max-width:600px){#game-catalog{grid-template-columns:1fr;gap:13px}.game-tile h3{margin-top:13px}.tile-description{min-height:0}}
+html:not(.dark) .lobby-page .game-tile{border-color:#536c8b28;background:#fff;box-shadow:0 13px 32px #354b6613}
+html:not(.dark) .lobby-page .game-tile:hover{box-shadow:0 18px 38px #354b6624}
+html:not(.dark) .lobby-page .tile-description{color:#697c93}
+html:not(.dark) .lobby-page .game-tile .tile-bottom{border-color:#27263b;background:#27263b;color:#fff}
+html:not(.dark) .lobby-page .catalog-count strong{color:#1b304a}
