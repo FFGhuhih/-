@@ -46,3 +46,7 @@ html:not(.dark) .lobby-page .search-box input{color:#243a55}
 html:not(.dark) .lobby-page .filter-chip.active{color:#244b69;background:#dceaf4;border-color:#76abb278}
 html:not(.dark) .lobby-page .site-footer{border-color:#3d577024;color:#7789a0}
 @media(max-width:680px){.theme-switch-button{min-height:31px;padding:0 8px}.lobby-page .header-meta{flex-wrap:wrap;justify-content:flex-end}}
+
+/* Give each title illustration enough room in the library tiles. */
+@media(min-width:681px){.game-tile{padding-right:112px}.tile-art{right:10px;top:46px;width:94px;height:62px;object-fit:cover;object-position:center;border-radius:10px}.game-tile h3{max-width:100%;min-height:40px;display:flex;align-items:flex-end}}
+@media(max-width:680px){.tile-art{object-position:center}.game-page .game-cover-card .game-art{object-position:center}}
