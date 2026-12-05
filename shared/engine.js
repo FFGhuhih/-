@@ -22,5 +22,5 @@
   $('game-controls').addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(b&&A.engine&&A.engine.action)A.engine.action(b.dataset.action,b);});
   $('game-arena').addEventListener('click',e=>{if(A.engine&&A.engine.click)A.engine.click(e);});
   const files={poker:'poker.js',blackjack:'blackjack.js',baccarat:'tables.js',niuniu:'tables.js',guess:'tables.js',war:'tables.js',slap:'tables.js',bluff:'tables.js',shedding:'shedding.js',trick:'trick.js',rummy:'rummy.js',solitaire:'solitaire.js',memory:'memory.js',mahjong:'mahjong.js',tcg:'tcg.js',rps:'other.js',stocks:'other.js',property:'other.js',dice:'other.js'};
-  const script=document.createElement('script');script.src='shared/engines/'+(files[cfg.engine]||'tables.js');script.onload=()=>{};script.onerror=()=>{A.setStatus('遊戲模組載入失敗，請確認 GitHub Pages 同時發布 shared 資料夾。','載入錯誤');};document.body.appendChild(script);
+  const script=document.createElement('script');script.src='shared/engines/'+(files[cfg.engine]||'tables.js')+'?v='+encodeURIComponent(cfg.version||'');script.onload=()=>{};script.onerror=()=>{A.setStatus('遊戲模組載入失敗，請確認 GitHub Pages 同時發布 shared 資料夾。','載入錯誤');};document.body.appendChild(script);
 })();
