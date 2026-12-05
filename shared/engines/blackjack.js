@@ -1,0 +1,9 @@
+(() => {
+  const A=window.Arcade,{deck,draw,cardRow,button,stat,setStatus,setArena,setControls}=A;let s={wins:0,losses:0};
+  const total=h=>{let n=0,a=0;h.forEach(c=>{if(c.r===14){n+=11;a++;}else n+=Math.min(10,c.r);});while(n>21&&a){n-=10;a--;}return n;};
+  function render(){A.state=s;setArena(`${cardRow('莊家',s.dealer,{small:true,back:!s.done})}<div class="table-stat-row">${stat('莊家點數',s.done?total(s.dealer):'?')}${stat('你的點數',total(s.player))}${stat('戰績',`${s.wins} 勝 / ${s.losses} 負`)}</div>${cardRow('你的手牌',s.player,{small:true})}${s.result?`<div class="game-status">${s.result}</div>`:''}`);setStatus(s.done?'本局已結算。':`你的點數 ${total(s.player)}，選擇要牌或停牌。`,s.done?'已結束':'進行中');setControls(s.done?button('start','再玩一局','primary'):`${button('hit','要牌','primary')}${button('stand','停牌')}`);}
+  function finish(){if(s.done)return;while(total(s.dealer)<17)s.dealer.push(s.deck.pop());const p=total(s.player),d=total(s.dealer);s.done=true;if(p>21){s.losses++;s.result='爆牌，莊家獲勝。';}else if(d>21||p>d){s.wins++;s.result='你獲勝。';}else if(p<d){s.losses++;s.result='莊家獲勝。';}else s.result='平手。';render();}
+  function start(){const d=deck();s={deck:d,player:draw(d,2),dealer:draw(d,2),done:false,wins:s.wins||0,losses:s.losses||0,result:''};if(total(s.player)===21)finish();else render();}
+  function action(a){if(a==='start')return start();if(s.done)return;if(a==='hit'){s.player.push(s.deck.pop());if(total(s.player)>21){s.done=true;s.losses++;s.result='爆牌，莊家獲勝。';}render();}else if(a==='stand')finish();}
+  A.register({rules:'目標是讓手牌點數接近 21 且不超過。J、Q、K 算 10；A 依手牌狀況算 1 或 11。莊家低於 17 點必須補牌。',init(){A.setArena(`<div class="empty-table"><span class="empty-mark">21</span><strong>${A.cfg.title}</strong><small>先要牌或停牌，與莊家比點數。</small></div>`);setStatus('準備開始。','尚未開始');setControls(button('start','發牌','primary'));},action,click(){}});
+})();
